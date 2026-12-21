@@ -27,7 +27,7 @@ shot() {
 shot home
 tap "Motorcycle"; shot type
 tap "Pair this phone"; sleep 2; shot pair
-tap "While using"; tap "Allow"; sleep 3; shot pair2
+tap 'Allow"'; sleep 3; shot pair2
 adb shell input keyevent 4; sleep 3
 tap "Set up the boards"; shot confirm
 tap "$(adb shell cat /sdcard/u.xml >/dev/null; echo Yes)" || tap "OK" || tap "Continue" || tap "Turn"; shot connect

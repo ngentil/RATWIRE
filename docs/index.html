@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ratwire</title>
+<meta name="description" content="Rewire a motorcycle, car, ute, trailer or truck from your phone: lights, indicators, horn, start button and accessories.">
+<meta property="og:title" content="Ratwire"><meta property="og:description" content="Rewire a motorcycle, car, ute, trailer or truck from your phone: lights, indicators, horn, start button and accessories.">
+<meta property="og:image" content="https://ngentil.github.io/RATWIRE/img/banner.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141416'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23d9a35b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0b;--card:#141416;--ink:#ece8e1;--dim:#b0aaa0;--amber:#d9a35b;--line:#2c2821;--green:#6ccb7f;--red:#d9574a}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+a{color:var(--amber)}img,svg{max-width:100%;display:block;height:auto}
+h1,h2,h3{font-weight:300;line-height:1.1;letter-spacing:-.02em;margin:0}h1{font-size:clamp(38px,6vw,60px)}h2{font-size:clamp(28px,4vw,42px);margin-bottom:28px}h3{font-size:20px;font-weight:500;letter-spacing:0;margin-bottom:6px}
+p{margin:0 0 14px}.dim{color:var(--dim)}
+.w{max-width:1160px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left))}
+nav{position:sticky;top:0;z-index:2;background:rgba(10,10,11,.92);border-bottom:1px solid var(--line)}nav .w{display:flex;align-items:center;gap:22px;height:58px}
+nav b{font-weight:400;font-size:20px;margin-right:auto}nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:12px 0}nav .s{display:none}@media(min-width:760px){nav .s{display:block}}
+.hero{display:grid;gap:36px;padding-block:clamp(36px,6vw,76px);align-items:center}@media(min-width:900px){.hero{grid-template-columns:5fr 7fr}}
+.hero p{font-size:19px;color:var(--dim);margin:20px 0 26px;max-width:34em}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:6px;background:var(--amber);color:#17120a;font-weight:600;text-decoration:none}.btn:hover{background:#e7b571}
+.sub{display:block;margin-top:12px;font-size:14px;color:var(--dim)}
+.scene{background:#0f1116;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.keys{display:flex;flex-wrap:wrap;gap:10px;padding:14px;border-top:1px solid var(--line);background:var(--card)}
+.keys button{flex:1 1 120px;min-height:48px;border:1px solid #4a3f2d;border-radius:6px;background:transparent;color:var(--ink);font:500 15px/1.2 inherit;font-family:inherit;cursor:pointer}.keys button[aria-pressed=true]{background:#2a2114;border-color:var(--amber);color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+section{padding-block:clamp(44px,7vw,88px);border-top:1px solid var(--line)}
+.g{display:grid;gap:30px 44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}.g p{color:var(--dim);margin:0}
+ol.st{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;gap:26px 44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+ol.st li{counter-increment:n;color:var(--dim)}ol.st li::before{content:counter(n);display:block;font-size:44px;font-weight:300;line-height:1.1;color:var(--amber)}ol.st b{color:var(--ink);font-weight:500;display:block}
+.note{background:#1f1810;border:1px solid #6d5432;border-radius:8px;padding:18px 20px;color:#f0c48a;margin-top:32px}
+dl{margin:0;display:grid}dl div{display:grid;gap:2px 24px;padding:14px 0;border-top:1px solid var(--line)}dt{font-weight:500}dd{margin:0;color:var(--dim)}@media(min-width:700px){dl div{grid-template-columns:260px 1fr}}
+.shots{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}.shots figure{margin:0}.shots img{border:1px solid #37322a;border-radius:16px;width:100%;max-width:300px}.shots figcaption{margin-top:10px;font-size:15px;color:var(--dim)}
+footer{border-top:1px solid var(--line);padding-block:34px;font-size:15px;color:var(--dim)}footer .w{display:flex;flex-wrap:wrap;gap:10px 24px}
+.lit{opacity:0;transition:opacity .25s}.on .lit{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="w"><b>Ratwire</b><a class="s" href="#how">How it works</a><a class="s" href="#app">The app</a><a class="s" href="#features">Features</a><a href="https://github.com/ngentil/RATWIRE">GitHub</a></div></nav>
+<header class="w hero"><div><h1>Rewire your ride from your phone</h1><p>Two small boards take over your lights, indicators, horn and start button. Pick the features you want, wire what the app tells you, and change how it all behaves whenever you like.</p><a class="btn" href="https://github.com/ngentil/RATWIRE/releases/latest/download/Ratwire.apk">Download for Android</a><span class="sub">Always the newest build. Android 8 or later. <a href="https://github.com/ngentil/RATWIRE/releases">Older builds</a></span></div>
+<div class="scene"><svg id="s" viewBox="0 0 700 430" role="img" aria-label="A motorcycle whose lights answer to the buttons below">
+<defs><linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#14161c"/><stop offset="1" stop-color="#23262e"/></linearGradient><linearGradient id="h" x1="1" y1="0" x2="0" y2="0"><stop stop-color="#fff3d0" stop-opacity=".6"/><stop offset="1" stop-color="#fff3d0" stop-opacity="0"/></linearGradient><linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9a35b"/><stop offset="1" stop-color="#8f6530"/></linearGradient></defs>
+<path fill="url(#k)" d="M0 0h700v352H0z"/><path fill="#0c0d10" d="M0 352h700v78H0z"/><path d="M0 353h700" stroke="#3a3d47" stroke-width="2"/><ellipse cx="365" cy="368" rx="240" ry="9" fill="#050506"/>
+<g data-k="head"><path class="lit" fill="url(#h)" d="M194 178L0 120v210l190-128z"/></g>
+<g fill="none" stroke="#08090b" stroke-width="22"><circle cx="190" cy="284" r="68"/><circle cx="540" cy="284" r="68"/></g><g fill="none" stroke="#6b707d" stroke-width="4"><circle cx="190" cy="284" r="54"/><circle cx="540" cy="284" r="54"/></g>
+<g stroke="#6b707d" stroke-width="2"><path d="M190 230v108M136 284h108M152 246l76 76M228 246l-76 76M540 230v108M486 284h108M502 246l76 76M578 246l-76 76"/></g><g fill="#b9bdc8"><circle cx="190" cy="284" r="13"/><circle cx="540" cy="284" r="15"/></g>
+<path d="M190 284L248 142" stroke="#c9ccd5" stroke-width="13" stroke-linecap="round"/><path d="M190 284l33-81" stroke="#7d828f" stroke-width="18" stroke-linecap="round"/>
+<path d="M540 284L396 268l-12-20" fill="none" stroke="#7d828f" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/><path d="M478 206l22 72" stroke="#d9a35b" stroke-width="9" stroke-linecap="round"/>
+<path d="M256 172l44 118h110l66-92" fill="none" stroke="#3f434f" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+<path fill="#4b505d" d="M300 226l92-6 26 34-10 46H308l-14-40z"/><path fill="#5d6371" d="M306 190l70-6 10 38-74 6z"/><path d="M308 198l74-6M310 208l74-6M312 218l74-6" stroke="#373b46" stroke-width="3"/><circle cx="378" cy="266" r="23" fill="#6b707d"/><circle cx="378" cy="266" r="13" fill="#4b505d"/>
+<path d="M312 226c-34 30-22 82 24 86h176" fill="none" stroke="#a6aab5" stroke-width="11" stroke-linecap="round"/><path d="M440 312h116" stroke="#c9ccd5" stroke-width="17" stroke-linecap="round"/>
+<path fill="url(#t)" d="M262 150c40-26 108-26 138 12l10 26H282c-14-8-22-22-20-38z"/><path d="M276 150c36-16 82-15 110 8" fill="none" stroke="#f0cf9a" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+<path fill="#17181c" d="M404 176c34 14 78 10 122-14l22 4c-8 26-30 40-62 42l-78-6z"/><path fill="#2b2e37" d="M500 176l58-14c14 4 22 14 24 28l-14 6c-14-14-34-14-56-6z"/>
+<path d="M248 142l-6-26h34" fill="none" stroke="#c9ccd5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M262 116h34" stroke="#17181c" stroke-width="13" stroke-linecap="round"/>
+<circle cx="214" cy="176" r="27" fill="#2b2e37"/><path fill="#8d919c" d="M208 150a27 27 0 0 0 0 53z"/><g data-k="head"><path class="lit" fill="#fff3d0" d="M208 150a27 27 0 0 0 0 53z"/></g>
+<path d="M226 200l-14 14M560 196l10 16" stroke="#6b707d" stroke-width="5"/><g fill="#7a4d16"><ellipse cx="208" cy="219" rx="13" ry="9"/><ellipse cx="574" cy="217" rx="13" ry="9"/></g>
+<g id="ind"><g class="lit" fill="#ffab2e"><ellipse cx="208" cy="219" rx="13" ry="9"/><ellipse cx="574" cy="217" rx="13" ry="9"/><circle cx="208" cy="219" r="30" opacity=".25"/><circle cx="574" cy="217" r="30" opacity=".25"/></g></g>
+<rect x="576" y="176" width="13" height="22" rx="4" fill="#5a2622"/><g data-k="brake"><g class="lit"><rect x="576" y="176" width="13" height="22" rx="4" fill="#ff5a48"/><circle cx="586" cy="187" r="40" fill="#ff5a48" opacity=".25"/></g></g>
+<g data-k="horn"><g class="lit" fill="none" stroke="#d9a35b" stroke-width="4" stroke-linecap="round"><path d="M172 246a26 26 0 0 0-10-34M156 256a44 44 0 0 0-14-54"/></g></g>
+</svg><div class="keys"><button id="b1" data-t="head" aria-pressed="false">Headlight</button><button id="b2" data-t="ind" aria-pressed="false">Indicators</button><button id="b3" data-t="brake" aria-pressed="false">Brake</button><button id="b4" data-t="horn" aria-pressed="false">Horn</button></div></div></header>
+<div class="w"><p class="note" style="margin:0 0 clamp(36px,6vw,72px)"><b>Ratwire is a prototype and hasn't been tried on a vehicle yet.</b> Bench test only. Don't rely on it for brake lights, headlights or starting on the road.</p></div>
+<section id="how"><div class="w"><h2>One board listens, one board switches</h2><img src="img/how.png" width="1280" height="560" alt="A RatTX board reads the switches and tells a RatRX board, which runs the lights, horn and starter"><p class="dim" style="margin-top:20px;max-width:44em">The input board reads your switches. The output board runs the loads. A cable joins the two, and the finished boards won't run without it.</p></div></section>
+<section id="app"><div class="w"><h2>One app, two jobs</h2><div class="g" style="margin-bottom:40px"><div><h3>Riding it</h3><p>Pair up to 5 phones using the vehicle's own switches. See lights and switches live, change the timings, and hand it over to its next owner.</p></div><div><h3>Wiring it</h3><p>Turn on the setup tools. The app installs the firmware, tells you which pin to wire, and tests each one as you go.</p></div></div><div class="shots"><figure><img src="img/app-home.jpg" loading="lazy" alt="Ratwire app: Open it and pick your vehicle type"><figcaption>Open it and pick your vehicle type</figcaption></figure><figure><img src="img/app-type.jpg" loading="lazy" alt="Ratwire app: Pair your phone, or wire it up"><figcaption>Pair your phone, or wire it up</figcaption></figure><figure><img src="img/app-lights.jpg" loading="lazy" alt="Ratwire app: What the board's light is telling you"><figcaption>What the board's light is telling you</figcaption></figure></div></div></section>
+<section id="features"><div class="w"><h2>Pick only what you want</h2><dl>
+<div><dt>Lights</dt><dd>Indicators with self-cancel, hazards, high beam, flash-to-pass, daytime lights, brake light with attention flashes, spot and fog lights, light bar, reverse lights, follow-me-home</dd></div>
+<div><dt>Controls</dt><dd>Horn, ignition relay, push-button start, clutch or neutral interlock, kill switch, side-stand cut-out</dd></div>
+<div><dt>Comfort and body</dt><dd>Heated grips and seat, accessory power, central locking, boot release, power window</dd></div>
+<div><dt>4WD and camping</dt><dd>Camp lights, winch, air compressor, diff lock</dd></div>
+<div><dt>Truck and trailer</dt><dd>Beacons, work lights, reverse alarm, air horn, exhaust brake, PTO, trailer lights, breakaway alarm</dd></div>
+<div><dt>Your own</dt><dd>A switch, an output and what it does, as many as the board has pins for</dd></div></dl></div></section>
+<section><div class="w"><h2>Careful where it counts</h2><div class="g">
+<div><h3>A starter with manners</h3><p>It stops after 10 seconds of cranking or if the cable link drops, and needs a fresh press after a fault.</p></div>
+<div><h3>Brake first</h3><p>The brake switch goes ahead of everything else, and the light stays on if the link drops mid-stop.</p></div>
+<div><h3>Ghost Start</h3><p>The starter stays dead until your secret switch sequence is done.</p></div></div></div></section>
+<section id="start"><div class="w"><h2>Try it on the bench</h2><ol class="st"><li><b>Install the app</b>Download it on your phone and open it.</li><li><b>Pick your vehicle type</b>Then Set up the boards: the RatTX first, then the RatRX.</li><li><b>Record a pairing sequence</b>It's under Security, and it's done on the vehicle's own switches.</li><li><b>Pair your phone</b>From the first screen, any time pairing is open.</li></ol><p class="dim" style="margin-top:28px">For now it runs on the same <a href="https://ngentil.github.io/RATCOMMS/#boards">development boards as Ratcomms</a>. Ratwire's own 9-36 V boards, with 15-20 A per output, are at the draft design stage.</p></div></section>
+<footer><div class="w"><span>© Ratwire</span><a href="Ratwire-Spec.pdf">Product spec</a><a href="Feature-Map.pdf">Feature map</a><a href="https://github.com/ngentil/RATWIRE">GitHub</a><a href="https://ngentil.github.io/RATCOMMS/">Ratcomms</a></div></footer>
+<script>
+{let t=0;const ind=document.getElementById("ind"),set=(b,on)=>{b.setAttribute("aria-pressed",on);const k=b.dataset.t;if(k==="ind"){clearInterval(t);ind.classList.toggle("on",on);if(on)t=setInterval(()=>ind.classList.toggle("on"),350)}else document.querySelectorAll(`[data-k=${k}]`).forEach(x=>x.classList.toggle("on",on))};
+document.querySelectorAll(".keys button").forEach(b=>b.onclick=()=>set(b,b.getAttribute("aria-pressed")!=="true"));set(document.getElementById("b1"),true);const h=document.getElementById("b4");h.onclick=()=>{set(h,true);setTimeout(()=>set(h,false),600)}}
+</script>
+</body>
+</html>
