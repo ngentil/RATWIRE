@@ -22,6 +22,13 @@ jobs:
           url=$(gh api repos/${{ github.repository }}/releases --jq "[.[]|select(.tag_name|startswith(\"$folder-v\"))][0].assets[0].url")
           curl -sSfL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" -o app.apk "$url"
           ls -la app.apk
+      - name: The last version from RATCOMMS, to test the update over it (while it is still there)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          read folder pkg act < .github/smoke/app.txt
+          [ "$folder" = ratwireride ] && gh release download ratwireride-v3.231 --repo ngentil/RATCOMMS -p '*.apk' -O old.apk || echo "no old version to test over"
+
       - name: KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -33,7 +40,8 @@ jobs:
           arch: x86_64
           disable-animations: true
           script: |
-            adb install -r -g app.apk
+            if [ -f old.apk ]; then adb install -g old.apk && echo "SMOKE: old version installed"; fi
+            adb install -r -g app.apk && echo "SMOKE: installed over it"
             adb logcat -c
             adb shell am start -n $PKG/$ACT
             sleep 25
