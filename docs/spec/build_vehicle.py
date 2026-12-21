@@ -159,7 +159,7 @@ st += [Spacer(1, 6), P("<font size='12.5'>Vehicle wiring for motorcycles, cars, 
                        "lights and accessories out, set up from a phone. Part of the {B} family.</font>"), Spacer(1, 10)]
 st += box("{VEH} turns a {B} board into a vehicle controller. Tick the features you want, the app picks the pins and "
           "writes the rules, and the board does the rest: indicators with self-cancel, brake flashes, push-button start "
-          "with interlocks, heated grips and more. Riders pair their phone with {VEH} Ride.")
+          "with interlocks, heated grips and more. Riders use the same app to pair their phone.")
 st += [P("<b>In this document:</b> a summary, the roadmap and the open decisions come first. The specification follows.")]
 st += [PageBreak()]
 st += roadmap.front(os.path.join(os.path.dirname(os.path.abspath(__file__)), "roadmap_vehicle.json"), globals())
@@ -167,12 +167,13 @@ st += roadmap.front(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ro
 # ---------------------------------------------------------------- 1 at a glance
 st += [h1("1. Setting up a vehicle")]
 st += bullets([
-    "Plug the board into the {B} app (USB or Bluetooth) and choose the <b>Vehicle</b> role.",
-    "Pick the vehicle type and tick features. Add custom ones if needed.",
+    "Open the {VEH} app, pick the vehicle type, then <b>Set up the boards</b>. The setup tools switch comes on once, with a warning.",
+    "Connect the input board ({TX}) first, by USB or Bluetooth, then the output board ({RX}).",
+    "Tick what is wired to each board. Add custom inputs and outputs if needed.",
     "Check the pins the app picked (it warns if the board runs out of pins, inputs, outputs or rules).",
     "Choose the group (several boards on one vehicle share one: cab, rear, tray).",
     "Build the <b>pairing combo</b> under Switch combos. The board page warns until there is one.",
-    "Hand the vehicle back. The rider pairs with {VEH} Ride.",
+    "Hand the vehicle back. The rider pairs their phone in the {VEH} app.",
 ])
 st += [h2("Limits per board")]
 st += [P("16 inputs, 16 outputs and 40 rules. A rule can have up to 16 \"only when\" conditions. Inputs are "
@@ -266,13 +267,13 @@ st += bullets([
     "through the phone's share sheet (say the password out loud or text it, never in the same email).",
 ])
 
-st += [h1("4. {VEH} Ride", "PARTLY")]
-st += [P("The rider's own Android app, separate from the installer's {B} app. Bluetooth only.")]
+st += [h1("4. The rider's side of the app", "PARTLY")]
+st += [P("One app does both jobs. It opens on the vehicle type; the wiring and setup screens stay hidden until the setup tools switch is turned on. The switch prevents accidents, it is not a lock: the board itself only allows a paired phone the things below. Bluetooth only.")]
 st += table(["Part", "Status", "Details"], [
-    ["Pairing", "[BUILT]", "Tap the vehicle in the app, do the pairing combo on the vehicle, name it. Up to 5 phones per vehicle."],
+    ["Pairing", "[BUILT]", "Pick the vehicle type, tap the board, do the pairing combo on the vehicle, name it. Up to 5 phones per board. The output board ({RX}) has the lights and timings, the input board ({TX}) the switches; each is paired separately."],
     ["Live status", "[BUILT]", "Lights and outputs, switches, paired phones, partner board faults."],
     ["Hand-over", "[BUILT]", "\"Hand over to a new owner\" removes this phone and opens pairing for 3 minutes, so the buyer pairs on the spot."],
-    ["Installer fallback", "[BUILT]", "If every phone and the combo are lost: the installer plugs in the {B} app, clears phones and sets a new combo."],
+    ["Installer fallback", "[BUILT]", "If every phone and the combo are lost: the installer plugs the board in, clears phones and sets a new combo."],
     ["Phone reset", "[BUILT]", "The reset combo clears all paired phones."],
     ["Timings", "[BUILT]", "Indicator flash speed and self-cancel, brake flashes, heater levels, on-times and stay-on times, several-press counts. Range-checked, and applied without switching anything off while riding. Which switch drives what can't be changed here."],
     ["Alarm settings", "[PLANNED]", "There's no alarm feature in {VEH} yet; settings come with it."],
@@ -284,12 +285,14 @@ st += bullets([
     "Pairing only works while the pairing combo has opened it: someone has to be at the vehicle with access to its switches.",
     "Each phone gets its own secret. Logging in proves it with a code tied to that session, so a relay in the middle can't reuse it.",
     "Secrets are sealed on the phone with an Android Keystore key and never leave it.",
-    "Riders can only read status and hand over. Wiring and settings changes stay with the installer.",
+    "A paired phone can only read status, change timings and hand over. Wiring and settings changes stay with the installer.",
     "Known limit: while pairing is open, someone else nearby could pair first. Pairing closes after one phone or 3 minutes.",
 ])
 
 # ---------------------------------------------------------------- 5 links
 st += [h1("5. Links between boards", "PARTLY")]
+st += [P("<b>Finished {VEH} boards need a wired link.</b> {TX} and {RX} are joined by LIN or CAN, and the vehicle does not run without one of them "
+         "connected. Radio stays for bench testing on development boards. This rule is for vehicles only: {B} boards can be wireless.")]
 st += table(["Link", "Status", "Notes"], [
     ["Short-range radio (ESP-NOW)", "[BUILT]", "No wires. Labelled Testing only in setup: safety controls (lights, brake, indicators, start) are meant to be wired once the Ratwire boards are ready. Keep the original brake light wiring connected while testing."],
     ["Long-range radio (LoRa)", "[BUILT]", "On LoRa boards."],
@@ -297,7 +300,7 @@ st += table(["Link", "Status", "Notes"], [
     ["Single wire", "[BUILT]", "One data wire plus ground. Bench testing only: too fragile for ignition noise."],
     ["LIN", "[PLANNED]", "Main vehicle link: one wire with a LIN chip (TLIN2029-Q1, for 12 and 24 V) at each end. No firmware until there are boards."],
     ["CAN", "[PLANNED]", "An option between {TX} and {RX}, and later for existing vehicle systems. Two wires twisted together (CAN H and CAN L), with a CAN chip at each board (TJA1051T/3, for 12 and 24 V). The two boards at the ends of the cable each have their 120 ohm jumper closed. The chip is on the output boards; firmware to come."],
-    ["Bluetooth", "[BUILT]", "Phones only (installer app and {VEH} Ride), not board to board."],
+    ["Bluetooth", "[BUILT]", "Phones only, not board to board."],
 ], [0.25, 0.13, 0.62])
 
 # ---------------------------------------------------------------- 6 board
@@ -437,7 +440,7 @@ st += [h2("Ways to unlock", "PROPOSED")]
 st += table(["Step", "What the rider does"], [
     ["Secret sequence", "The bike's own switches, built the same way as Ghost Start."],
     ["NFC card", "Taps a secure card or tag on the Ratlock reader."],
-    ["Phone and thumbprint", "Opens {VEH} Ride and uses their thumbprint. Needs Bluetooth, which is off until an earlier step turns it on."],
+    ["Phone and thumbprint", "Opens the {VEH} app and uses their thumbprint. Needs Bluetooth, which is off until an earlier step turns it on."],
     ["Phone as a card", "Option: taps the phone on Ratlock like a card. Key kept in the phone's secure chip, thumbprint before every tap, "
                         "fresh challenge each time. Android; iPhone to be checked."],
 ], [0.24, 0.76])

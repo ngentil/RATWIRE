@@ -1,7 +1,8 @@
 # Developing Ratwire
 
 ```
-ratwireride/         Ratwire Ride, the rider's Android app (plain framework Java, minSdk 26)
+ratwire/             The Ratwire app: its start screen, the rider's side, name and icon (plain framework Java, minSdk 26)
+shared/              ngentil/RATCOMMS at a pinned commit (git submodule): the rest of the app's code
 hardware/            Draft board schematics (KiCad), parts lists, and the moto32 reference design
 docs/                Product spec, feature map and their source (docs/spec)
 .github/workflows/   build.yml (builds and releases the app), smoke-test.yml
@@ -11,7 +12,11 @@ The board firmware is shared and lives in [RATCOMMS](https://github.com/ngentil/
 
 ## Building
 
-`build.yml` builds, signs and releases the app as `ratwireride-v4.<run>` on every push to `main` that changes it.
+Clone with `git clone --recurse-submodules`.
+
+`build.yml` builds, signs and releases the app as `ratwire-v4.<run>` on every push to `main` that changes it. It carries the newest board firmware from RATCOMMS.
+
+To take newer shared code: `git -C shared fetch && git -C shared checkout <commit>`, then commit `shared`.
 
 ## Documents
 

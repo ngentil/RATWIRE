@@ -22,9 +22,9 @@
    "Every switch input says it connects to ground, no voltage, with a warning against 12 V or 24 V."
   ],
   [
-   "{VEH} Ride app",
+   "{VEH} app",
    "[PARTLY]",
-   "Pairing, live status, hand-over and timings built. Firmware updates need a decision."
+   "One app for setting up and for riders: setup, pairing, live status, hand-over and timings built. Not yet tried on a vehicle. Firmware updates for owners need a decision."
   ],
   [
    "Output boards ({RX})",
@@ -54,7 +54,7 @@
   "Ghost Start on the starter",
   "Switch combos for pairing and reset",
   "Brake switch priority",
-  "{VEH} Ride: pairing, status, hand-over, timings"
+  "One {VEH} app: setup, pairing, status, hand-over, timings"
  ],
  "now_intro": "Under way or ready to start.",
  "now": [
@@ -128,7 +128,7 @@
    "needs": "Input board"
   },
   {
-   "name": "Firmware updates from {VEH} Ride",
+   "name": "Firmware updates from the {VEH} app",
    "status": "PROPOSED",
    "what": "Riders install signed updates themselves.",
    "needs": "Decision on signed firmware"
@@ -170,7 +170,7 @@
   {
    "name": "Alarm",
    "status": "PLANNED",
-   "what": "A vehicle alarm with settings in {VEH} Ride.",
+   "what": "A vehicle alarm with settings in the {VEH} app.",
    "needs": "Unlock to start"
   },
   {
@@ -213,7 +213,7 @@
   [
    "Signed firmware for riders",
    "Without it, a paired phone could install anything.",
-   "Updates from {VEH} Ride"
+   "Updates from the {VEH} app"
   ],
   [
    "When the starter locks again",

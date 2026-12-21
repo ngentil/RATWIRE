@@ -104,8 +104,7 @@ jobs:
 
       - name: Version
         run: |
-          # 4.x with versionCode 4000+run: Ratwire Ride moved here from the RATCOMMS repo, where it was 3.x with
-          # versionCode 2000+run, so these must stay higher to install over it.
+          # 4.x with versionCode 4000+run: must keep going up, or phones refuse the update.
           if [ "$GITHUB_REF" = refs/heads/main ]; then V="4.${GITHUB_RUN_NUMBER}"; else V="0.0-${GITHUB_SHA::7}"; fi
           echo "VERSION=$V" >> "$GITHUB_ENV"
 

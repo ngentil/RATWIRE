@@ -5,7 +5,10 @@
 **Lights, indicators, horn, start button and accessories, run by two small boards and set up from your phone.**<br>
 Motorcycles, cars, utes, trailers and trucks. Pick only the features you want.
 
-[**Download Ratwire Ride**](https://github.com/ngentil/RATWIRE/releases) · [**Features**](#features) · [**The boards**](#the-boards) · [**Product spec**](docs/Ratwire-Spec.pdf)
+[<img src="https://img.shields.io/badge/Download-Ratwire.apk-D9A35B?style=for-the-badge&labelColor=121214" alt="Download Ratwire.apk" height="44">](https://github.com/ngentil/RATWIRE/releases/latest/download/Ratwire.apk)<br>
+<sub>Always the newest build. [Older builds](https://github.com/ngentil/RATWIRE/releases)</sub>
+
+[**Features**](#features) · [**The boards**](#the-boards) · [**Product spec**](docs/Ratwire-Spec.pdf)
 
 ![App](https://img.shields.io/badge/app-Android%208%2B-D9A35B?labelColor=121214)
 ![Encryption](https://img.shields.io/badge/encryption-AES--256--GCM-D9A35B?labelColor=121214)
@@ -22,20 +25,24 @@ Motorcycles, cars, utes, trailers and trucks. Pick only the features you want.
 
 <img src="docs/img/how.png" alt="A RatTX board reads the switches and tells a RatRX board, which switches the lights, horn and starter" width="100%">
 
-The input board (**RatTX**) reads your switches. The output board (**RatRX**) runs the loads. They talk by cable or encrypted radio.
+The input board (**RatTX**) reads your switches. The output board (**RatRX**) runs the loads. A cable joins the two, and the
+finished boards won't run without it. Radio is for bench testing only.
 
 ## Why Ratwire
 
 - **Tick what you want.** Pick a vehicle and its features, and the app tells you which pin to wire.
-- **A starter with manners.** It stops after 10 seconds of cranking, or if the link drops, and needs a fresh press after a fault.
+- **A starter with manners.** It stops after 10 seconds of cranking, or if the cable link drops, and needs a fresh press after a fault.
 - **Brake first.** The brake switch goes ahead of everything else, and the brake light stays on if the link drops mid-stop.
 - **Ghost Start.** The starter stays dead until your secret switch sequence is done.
 - **Make it yours.** Change flash speed, self-cancel, brake flashes and heater levels from your phone.
 
-## Ratwire Ride
+## One app
 
-The rider's app. Pair up to 5 phones using the vehicle's own switches, see its lights and switches live, change the timings, and hand
-the vehicle over to its next owner.
+Open Ratwire and pick your vehicle type.
+
+- **Riding it?** Pair up to 5 phones using the vehicle's own switches. See its lights and switches live, change the timings, and hand
+  it over to its next owner.
+- **Wiring it?** Turn on the setup tools. The app installs the firmware, tells you which pin to wire, and tests each one as you go.
 
 ## Features
 
@@ -53,11 +60,12 @@ the vehicle over to its next owner.
 
 ## Get started
 
-1. **Set up the boards** with the [Ratcomms app](https://github.com/ngentil/RATCOMMS#get-started): choose **Vehicle**, set up the RatTX, then the RatRX.
-2. **Install Ratwire Ride** from [Releases](https://github.com/ngentil/RATWIRE/releases).
-3. **Do the pairing sequence** on the vehicle's switches and pair your phone.
+You need an Android phone (8 or later), two [supported boards](https://github.com/ngentil/RATCOMMS#supported-boards) and a USB data cable.
 
-Ratwire's own setup app is on the way. Until then it uses the Ratcomms app, on the [same development boards](https://github.com/ngentil/RATCOMMS#supported-boards).
+1. **Install the app:** [download Ratwire.apk](https://github.com/ngentil/RATWIRE/releases/latest/download/Ratwire.apk) on your phone and open it.
+2. **Pick your vehicle type**, then **Set up the boards**. Set up the RatTX first, then the RatRX.
+3. **Record a pairing sequence** under Security.
+4. **Pair your phone:** back on the first screen, pick the vehicle type, then **Pair this phone**.
 
 ## The boards
 

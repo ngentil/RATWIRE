@@ -1,8 +1,7 @@
 # Ratwire
 
-Nathan's vehicle product: **Ratwire Ride** (folder `ratwireride`), the board designs (`hardware`) and the vehicle spec. Moved here from
-`ngentil/RATCOMMS` on 22 Dec 2026, with history. Claude writes code here and pushes to `main`; GitHub Actions builds it; the **Ministore** app
-on Nathan's phone shows the release (tick this repo under Settings -> Choose repos). README.md is the public face: keep it current and professional.
+Nathan's vehicle product: the **Ratwire** app (folder `ratwire`), the board designs (`hardware`) and the vehicle spec. Claude writes code here and pushes to `main`; GitHub Actions
+builds it; the **Ministore** app on Nathan's phone shows the release (tick this repo under Settings -> Choose repos). README.md is the public face: keep it current and professional.
 
 **This repo is public.** Never commit a key, and don't mention Keystone.
 
@@ -10,40 +9,46 @@ on Nathan's phone shows the release (tick this repo under Settings -> Choose rep
 
 - Round 1 (done): Ride, hardware, docs and spec are here. **This repo is now the one to edit for all of them.** RATCOMMS still holds old copies of these
   folders until round 3: don't edit those.
-- Round 2 (not started): a Ratwire setup app (`app.ratwire`) here, vehicle jobs only, using the shared app code from RATCOMMS at a pinned commit.
+- Round 2 (built 22 Dec 2026, waiting on bench checks): the Ratwire app (`app.ratwire`), for setting up and for riders. Ratwire Ride is retired (Nathan: one app is enough).
 - Round 3: vehicles come out of the Ratcomms app, only after Nathan has checked round 2 on real boards.
-- Until round 2 is out, vehicles are set up with the Ratcomms app.
 - **The firmware stays in RATCOMMS, one copy.** Vehicle firmware changes go there.
 
 ## Names
 
-**Ratwire** (vehicles), **Ratwire Ride** (rider's app), **RatTX** / **RatRX** (input / output board), **Ghost Start** (secret sequence before the starter),
+**Ratwire** (vehicles), **RatTX** / **RatRX** (input / output board), **Ghost Start** (secret sequence before the starter),
 **Ratlock** (NFC reader module, idea only: don't build it until Nathan says so).
 
-## Ratwire Ride
+## The app
 
-Application id `app.ratwire.ride`: never change it. Bluetooth only, plain Android framework Java, minSdk 26, targetSdk 34, R8 on. Pairs a phone while the
-board's `pair` switch sequence has pairing open (firmware `rideHandle` in RATCOMMS `firmware/src/main.cpp`): `ride_hello` = fresh ECDH session, then sealed
-`ride_pair` / `ride_login` (proof = HMAC(secret, "ratwire-ride-1" || session key)) / `ride_transfer` / `ride_phones` / `status` / `info`. The strings
-"ratcomms-claim-1", "ratcomms-sas" and "ratwire-ride-1" must match the firmware: never rename them. Phone secrets are sealed with an Android Keystore key
-(`Bikes`). Up to 5 phones per board; the `reset` sequence clears them. `Lights` is a copy of the Ratcomms app's: keep the two the same.
+- **Mostly shared code.** `shared` is a git submodule: ngentil/RATCOMMS at a pinned commit. `ratwire/build.gradle` compiles `shared/ratcomms/src/main` with this folder's `Product` and
+  `Front` in place of its `src/product`. Read `shared/CLAUDE.md` for how that code works. Fix shared code in RATCOMMS, push there, then move `shared` to that commit here. Never copy it.
+  The namespace is `app.ratcomms` (the shared code's); the application id is `app.ratwire`: never change it.
+- `ratwire/src/main/AndroidManifest.xml` is its own copy: a permission or component added to the shared one is needed here too. Icon `ic_ratwire`.
+- `Front`: the first screen is the vehicle type (Nathan, 22 Dec 2026: "open it and there's your vehicle", not "your bike"). Each type: phones paired with it, Pair this phone, Set up the
+  boards. The setup screens need the **Setup tools** switch (`setup_tools`), off to start with. It stops accidents, it isn't a lock.
+- `Rider` (was Ratwire Ride), `RideSession`, `Vehicles` (secrets sealed with an Android Keystore key): firmware `rideHandle` in RATCOMMS. `ride_hello` = fresh ECDH session, then sealed
+  `ride_pair` / `ride_login` (proof = HMAC(secret, "ratwire-ride-1" || session key)) / `ride_rules` / `ride_tune` / `ride_transfer` / `ride_phones` / `status` / `info`. Never rename those strings. Each board is
+  paired separately: RX has lights and timings, TX has switches. Needs firmware 0.38.1, or a paired TX or RX closes Bluetooth 10 minutes after power-up.
+- The build adds the newest `ratcomms-fw-b*` firmware from RATCOMMS and the feature list (`docs/spec/app_features.py`: shared features plus this repo's own).
 
-`ratwireride/CHANGES.txt`: what changed, in plain English, newest first. With every change, add a block at the top, one line per change Nathan would notice.
-Never edit old blocks. Blocks starting `@ 3.231 ...` are pinned to that version.
+`ratwire/CHANGES.txt`: what changed, in plain English, newest first. With every change, add a block at the top, one line per change Nathan would notice. Never edit old blocks. The first
+line of a block must be new text.
 
 ## Versions and signing
 
-Version **4.<run>**, versionCode **4000 + run**, set in `.github/workflows/build.yml`. It was 3.x / 2000+run in RATCOMMS, so it must stay higher or Android refuses
-the update. Signed with the same key as all Nathan's apps, from the `KEYSTORE_BASE64` repo secret; the build stops if it's a different key.
+Version **4.<run>**, versionCode **4000 + run**, set in `.github/workflows/build.yml`. Signed with the same key as all Nathan's apps, from the `KEYSTORE_BASE64` repo secret; the build stops if it's a different key.
 
 There is no Android SDK in Claude's sandbox: Actions is the compile check. Don't tell Nathan it's ready until the runs are green:
 
     gh run list --repo ngentil/ratwire --limit 2
 
-Smoke test (opens the app on an emulator): write `.github/smoke/app.txt` (`ratwireride app.ratwire.ride app.ratwire.ride.MainActivity` + a `# timestamp` line), push, look
+Smoke test (opens the app on an emulator): write `.github/smoke/app.txt` (`ratwire app.ratwire app.ratcomms.MainActivity` + a `# timestamp` line), push, look
 for `SMOKE: RUNNING` in the run.
 
 ## Hardware
+
+**Finished boards need a wired link** (Nathan, 22 Dec 2026): TX and RX joined by LIN or CAN, nothing works without one of them. Radio is for bench testing on dev boards only. Ratcomms
+boards don't have this rule. Not enforced in the app or firmware yet: LIN and CAN wait for boards.
 
 Draft KiCad schematics for the RatRX output boards (`rx2` = first prototype, `rx8`), RX only. Decisions and faults are in `hardware/reference/moto32/NOTES.md`: keep it, the
 board READMEs and spec section 6 in step.
