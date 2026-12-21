@@ -4,3 +4,5 @@ signing/
 build/
 .gradle/
 local.properties
+ratwire/src/main/assets/fw/
+ratwire/src/main/assets/features.json

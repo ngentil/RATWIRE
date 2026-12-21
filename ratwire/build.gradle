@@ -1,0 +1,21 @@
+plugins {
+    id 'com.android.application'
+}
+
+// The Ratwire app: the shared code from ngentil/RATCOMMS (the shared folder, a git submodule at a pinned commit) with
+// this folder's Product and Front in place of its src/product. SDK levels, signing and versions come from the root build.gradle.
+def ratcomms = "${rootDir}/shared/ratcomms/src"
+if (!file("${ratcomms}/main/java").exists()) throw new GradleException("The shared folder is empty. Run: git submodule update --init")
+
+android {
+    namespace 'app.ratcomms'          // the shared code's package; the app's own id is below
+    defaultConfig {
+        applicationId 'app.ratwire'   // never change it: installed copies could no longer update
+    }
+    sourceSets.main {
+        java.srcDirs = ['src/main/java', "${ratcomms}/main/java"]
+        res.srcDirs = ['src/main/res', "${ratcomms}/main/res"]
+        resources.srcDirs = ["${ratcomms}/main/resources"]
+        assets.srcDirs = ['src/main/assets', "${ratcomms}/main/assets"]
+    }
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One board, wires out to the lights, on near-black. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="#FF121214" android:pathData="M24,2a22,22 0,1 0,0.01 0z" />
+    <path android:strokeColor="#FFD9A35B" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M18,21C25,21 24,13 31,13" />
+    <path android:strokeColor="#FFECE8E1" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M18,24H31" />
+    <path android:strokeColor="#FFD9574A" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M18,27C25,27 24,35 31,35" />
+    <path android:fillColor="#FFECE8E1" android:pathData="M9,18h10v12h-10z" />
+    <path android:fillColor="#FFD9A35B" android:pathData="M34,13m-3,0a3,3 0,1 0,6 0a3,3 0,1 0,-6 0" />
+    <path android:fillColor="#FFECE8E1" android:pathData="M34,24m-3,0a3,3 0,1 0,6 0a3,3 0,1 0,-6 0" />
+    <path android:fillColor="#FFD9574A" android:pathData="M34,35m-3,0a3,3 0,1 0,6 0a3,3 0,1 0,-6 0" />
+</vector>

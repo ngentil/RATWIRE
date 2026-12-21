@@ -1,0 +1,10 @@
+# What changed, in plain English, newest first. Store shows this.
+# New update: add a block of lines at the top (one change per line, blank line between blocks).
+# Never edit or reorder old blocks: that is how each one keeps its version number.
+
+First version of the Ratwire app: one app for setting a vehicle up and for using it. It replaces Ratwire Ride
+Opens on your vehicle type: motorcycle, car or ute, truck, trailer, or something else
+Pair this phone: see the lights and switches live, change timings, and hand the vehicle over to a new owner
+Set up the boards: the same setup, wiring and pairing screens as Ratcomms, for vehicles only. It's behind a "Setup tools" switch, off to start with
+Works with vehicles set up as a TX and an RX, which Ratwire Ride couldn't find
+Update the firmware on your boards to 0.38.1, or a paired phone loses the vehicle 10 minutes after it's switched on

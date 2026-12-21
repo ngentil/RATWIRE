@@ -30,6 +30,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          submodules: true   # the shared code from RATCOMMS, at the commit this repo points to
 
       - uses: actions/setup-java@v4
         with:
@@ -86,6 +87,8 @@ jobs:
             CHANGED=$(git diff --name-only "$BEFORE" "$GITHUB_SHA")
             OWN=$(for a in $ALL; do if echo "$CHANGED" | grep -q "^$a/"; then echo "$a"; fi; done)
             OWN=$(echo $OWN)   # one line: the checks below look for " app " with spaces round it
+            # The app is mostly shared code, and carries the feature list: a change to either is a change to it.
+            if echo "$CHANGED" | grep -qxE 'shared|docs/spec/features.json' && ! echo " $OWN " | grep -q ' ratwire '; then OWN=$(echo $OWN ratwire); fi
             if echo "$CHANGED" | grep -qE '^(build\.gradle|settings\.gradle|gradle\.properties|gradlew(\.bat)?|gradle/)'; then
               APPS="$ALL"
             else
@@ -138,6 +141,23 @@ jobs:
             fi
           done
           ./gradlew --no-daemon --version
+
+      # Ratwire carries the newest board firmware, which is built and released in RATCOMMS.
+      - name: Firmware and feature list for Ratwire
+        if: contains(format(' {0} ', env.APPS), ' ratwire ')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=$(gh api --paginate "repos/ngentil/RATCOMMS/releases?per_page=100" --jq '.[].tag_name' \
+            | grep -E '^ratcomms-fw-b[0-9]+$' | sort -t b -k2 -n | tail -n1)
+          if [ -z "$TAG" ]; then echo "::error::No ratcomms-fw release to bundle"; exit 1; fi
+          d=ratwire/src/main/assets/fw
+          mkdir -p "$d"
+          gh release download "$TAG" --repo ngentil/RATCOMMS -p 'ratcomms-*.bin' -p SHA256SUMS -D "$d" --clobber
+          (cd "$d" && sha256sum -c --ignore-missing SHA256SUMS && rm SHA256SUMS)
+          echo "${TAG#ratcomms-fw-}" > "$d/VERSION"
+          ls -l "$d"
+          python3 docs/spec/app_features.py shared/docs/spec/features.json docs/spec/features.json ratwire/src/main/assets/features.json
 
       - name: Build
         if: env.APPS != ''
@@ -196,7 +216,7 @@ jobs:
             python3 .github/changes.py "$a" "$VERSION" > "out/$a.notes.md" < /dev/null
             cat "out/$a.notes.md"
             gh release create "$a-v$VERSION" "out/$a/$FILE" \
-              --target "$GITHUB_SHA" --title "$NAME v$VERSION" --notes-file "out/$a.notes.md" --latest=false < /dev/null
+              --target "$GITHUB_SHA" --title "$NAME v$VERSION" --notes-file "out/$a.notes.md" --latest < /dev/null   # latest: the README's download button is releases/latest/download/<name>.apk
           done < out/list.txt
 
       # Only the newest release of each app is kept. GitHub doesn't list releases in version
