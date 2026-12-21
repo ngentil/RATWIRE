@@ -47,8 +47,10 @@ for `SMOKE: RUNNING` in the run.
 
 ## Hardware
 
-**Finished boards need a wired link** (Nathan, 22 Dec 2026): TX and RX joined by LIN or CAN, nothing works without one of them. Radio is for bench testing on dev boards only. Ratcomms
-boards don't have this rule. Not enforced in the app or firmware yet: LIN and CAN wait for boards.
+**The wire** (Nathan, 22 Dec 2026): setup is done over radio; the last step has TX and RX test the wire between them (`Setup.wire`, shared code, firmware 0.39.0). Vehicles may run on
+radio only, but only past the red hold-to-accept warning at the end, with its liability line. Today the test covers the bench cable; LIN and CAN join it when there are boards.
+
+**Web flasher**: RATCOMMS `flasher/`, built here as `Ratwire-Flasher.html` (on every app release) and at `/flash/` on the website (`pages.yml`, Pages source: GitHub Actions).
 
 Draft KiCad schematics for the RatRX output boards (`rx2` = first prototype, `rx8`), RX only. Decisions and faults are in `hardware/reference/moto32/NOTES.md`: keep it, the
 board READMEs and spec section 6 in step.

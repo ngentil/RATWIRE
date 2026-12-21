@@ -6,3 +6,5 @@ build/
 local.properties
 ratwire/src/main/assets/fw/
 ratwire/src/main/assets/features.json
+flash-out/
+flash-ver/

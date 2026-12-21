@@ -291,10 +291,11 @@ st += bullets([
 
 # ---------------------------------------------------------------- 5 links
 st += [h1("5. Links between boards", "PARTLY")]
-st += [P("<b>Finished {VEH} boards need a wired link.</b> {TX} and {RX} are joined by LIN or CAN, and the vehicle does not run without one of them "
-         "connected. Radio stays for bench testing on development boards. This rule is for vehicles only: {B} boards can be wireless.")]
+st += [P("<b>A wired link between {TX} and {RX} is recommended.</b> Setup is done over radio. Its last step has both boards test the wire, each way. "
+         "A vehicle can run on radio only, but the installer must first hold a full-page warning to accept it, with a liability note. "
+         "Today the test covers the bench cable. LIN and CAN join it once the boards exist.")]
 st += table(["Link", "Status", "Notes"], [
-    ["Short-range radio (ESP-NOW)", "[BUILT]", "No wires. Labelled Testing only in setup: safety controls (lights, brake, indicators, start) are meant to be wired once the Ratwire boards are ready. Keep the original brake light wiring connected while testing."],
+    ["Short-range radio (ESP-NOW)", "[BUILT]", "No wires. Allowed on its own only after the warning at the end of setup: safety controls (lights, brake, indicators, start) are meant to be wired once the Ratwire boards are ready. Keep the original brake light wiring connected while testing."],
     ["Long-range radio (LoRa)", "[BUILT]", "On LoRa boards."],
     ["Cable (UART / RS232)", "[BUILT]", "Two pins; MAX3232 modules for longer runs."],
     ["Single wire", "[BUILT]", "One data wire plus ground. Bench testing only: too fragile for ignition noise."],

@@ -30,7 +30,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          submodules: true   # the shared code from RATCOMMS, at the commit this repo points to
+
+      # The shared code from RATCOMMS, at the commit this repo points to. If RATCOMMS is private, this repo needs a secret RATCOMMS_TOKEN:
+      # a fine-grained token that can read RATCOMMS (Contents: read-only). While it's public, no secret is needed.
+      - name: Shared code
+        env:
+          T: ${{ secrets.RATCOMMS_TOKEN }}
+        run: |
+          if [ -n "$T" ]; then
+            A=$(printf 'x-access-token:%s' "$T" | base64 -w0); echo "::add-mask::$A"
+            git -c "http.https://github.com/ngentil/.extraheader=AUTHORIZATION: basic $A" submodule update --init
+          elif ! GIT_TERMINAL_PROMPT=0 git submodule update --init; then
+            echo "::error::Can't read RATCOMMS. If it's private now, add the RATCOMMS_TOKEN secret (read-only access to RATCOMMS)."; exit 1
+          fi
 
       - uses: actions/setup-java@v4
         with:
@@ -145,7 +157,7 @@ jobs:
       - name: Firmware and feature list for Ratwire
         if: contains(format(' {0} ', env.APPS), ' ratwire ')
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.RATCOMMS_TOKEN || github.token }}
         run: |
           TAG=$(gh api --paginate "repos/ngentil/RATCOMMS/releases?per_page=100" --jq '.[].tag_name' \
             | grep -E '^ratcomms-fw-b[0-9]+$' | sort -t b -k2 -n | tail -n1)
@@ -157,6 +169,22 @@ jobs:
           echo "${TAG#ratcomms-fw-}" > "$d/VERSION"
           ls -l "$d"
           python3 docs/spec/app_features.py shared/docs/spec/features.json docs/spec/features.json ratwire/src/main/assets/features.json
+
+      # The web flasher with this firmware inside, as one file (page, build and test are in RATCOMMS flasher/).
+      - uses: actions/setup-node@v4
+        if: contains(format(' {0} ', env.APPS), ' ratwire ')
+        with:
+          node-version: 22
+      - name: Flasher
+        if: contains(format(' {0} ', env.APPS), ' ratwire ')
+        env:
+          GH_TOKEN: ${{ secrets.RATCOMMS_TOKEN || github.token }}
+        run: |
+          fw="$PWD/ratwire/src/main/assets/fw"
+          gh release download "ratcomms-fw-$(cat "$fw/VERSION")" --repo ngentil/RATCOMMS -p VERSION -D flash-ver
+          cd shared/flasher && npm ci --no-audit --no-fund
+          node build.mjs "$fw" "$(cat ../../flash-ver/VERSION)" ../../flash-out Ratwire
+          node test/run.mjs ../../flash-out
 
       - name: Build
         if: env.APPS != ''
@@ -214,7 +242,8 @@ jobs:
             fi
             python3 .github/changes.py "$a" "$VERSION" > "out/$a.notes.md" < /dev/null
             cat "out/$a.notes.md"
-            gh release create "$a-v$VERSION" "out/$a/$FILE" \
+            EXTRA=(); if [ "$a" = ratwire ]; then EXTRA=(flash-out/Ratwire-Flasher.html); fi
+            gh release create "$a-v$VERSION" "out/$a/$FILE" "${EXTRA[@]}" \
               --target "$GITHUB_SHA" --title "$NAME v$VERSION" --notes-file "out/$a.notes.md" --latest < /dev/null   # latest: the README's download button is releases/latest/download/<name>.apk
           done < out/list.txt
 

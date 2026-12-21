@@ -25,8 +25,8 @@ Motorcycles, cars, utes, trailers and trucks. Pick only the features you want.
 
 <img src="docs/img/how.png" alt="A RatTX board reads the switches and tells a RatRX board, which switches the lights, horn and starter" width="100%">
 
-The input board (**RatTX**) reads your switches. The output board (**RatRX**) runs the loads. A cable joins the two, and the
-finished boards won't run without it. Radio is for bench testing only.
+The input board (**RatTX**) reads your switches. The output board (**RatRX**) runs the loads. A wire between them is best,
+and setup tests it in both directions. You can run on radio only, once you've read and accepted the warning.
 
 ## Why Ratwire
 
@@ -43,6 +43,9 @@ Open Ratwire and pick your vehicle type.
 - **Riding it?** Pair up to 5 phones using the vehicle's own switches. See its lights and switches live, change the timings, and hand
   it over to its next owner.
 - **Wiring it?** Turn on the setup tools. The app installs the firmware, tells you which pin to wire, and tests each one as you go.
+
+**Rather flash from a computer?** Download [Ratwire-Flasher.html](https://github.com/ngentil/RATWIRE/releases/latest/download/Ratwire-Flasher.html) and
+open it in Chrome or Edge. It works over USB with no internet. Setup still happens on the phone.
 
 ## Features
 

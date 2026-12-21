@@ -2,6 +2,12 @@
 # New update: add a block of lines at the top (one change per line, blank line between blocks).
 # Never edit or reorder old blocks: that is how each one keeps its version number.
 
+Setup has a last step: connect the wire between the TX and the RX, and both boards test it in both directions. Then you're good to go
+You can run on radio only: hold the red warning at the end to accept the risk. Setup no longer asks how the boards talk
+A vehicle RX that hasn't done its last step says so on its page
+Update the TX and RX to firmware 0.39.0 for the wire test
+Fixed: after a Bluetooth update, a USB update could leave the board running its old firmware
+
 First version of the Ratwire app: one app for setting a vehicle up and for using it. It replaces Ratwire Ride
 Opens on your vehicle type: motorcycle, car or ute, truck, trailer, or something else
 Pair this phone: see the lights and switches live, change timings, and hand the vehicle over to a new owner

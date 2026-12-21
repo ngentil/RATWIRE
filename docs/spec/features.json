@@ -34,6 +34,24 @@
    "page": "board"
   },
   {
+   "id": "rw-last-step",
+   "group": "Setup",
+   "name": "Wire test, last step",
+   "what": "Vehicle setup runs over radio, then both boards test the wire between them, each way. Radio only is allowed after a red hold-to-accept warning with a liability note.",
+   "where": "RX setup › All done › Finish",
+   "test": [
+    "Set up a vehicle TX and RX, both on 0.39.0. On All done tap Finish, with no wire: check it says Not connected.",
+    "Connect the wire: check both directions turn Connected and Finish works. Pull one wire: check it names the right direction.",
+    "Do it again without the wire: hold the red warning and check the outputs work over radio."
+   ],
+   "product": "ratwire",
+   "side": "rx",
+   "safety": true,
+   "changed": "4.8",
+   "status": "built",
+   "page": "none"
+  },
+  {
    "id": "out-in-step",
    "group": "Switches and outputs",
    "name": "Lights flash in step",
