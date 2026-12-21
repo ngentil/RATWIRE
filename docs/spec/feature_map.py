@@ -131,7 +131,7 @@ def first(c, d):
     c.drawString(18 * mm, h - 28 * mm, "Feature map")
     c.setFont("Helvetica", 10)
     c.setFillColor(colors.HexColor("#c9cfdb"))
-    c.drawString(18 * mm, h - 44 * mm, f"Ratcomms and Ratwire   ·   app and firmware   ·   {DATE}")
+    c.drawString(18 * mm, h - 44 * mm, f"Ratwire   ·   vehicles, Ratwire Ride and boards   ·   {DATE}")
     foot(c, d)
     c.restoreState()
 
@@ -143,7 +143,7 @@ def later(c, d):
     c.line(18 * mm, h - 14 * mm, w - 18 * mm, h - 14 * mm)
     c.setFont("Helvetica", 7.8)
     c.setFillColor(MUTED)
-    c.drawString(18 * mm, h - 11.5 * mm, "Ratcomms  ·  Feature map")
+    c.drawString(18 * mm, h - 11.5 * mm, "Ratwire  ·  Feature map")
     c.drawRightString(w - 18 * mm, h - 11.5 * mm, DATE)
     foot(c, d)
     c.restoreState()
@@ -157,7 +157,7 @@ def foot(c, d):
     c.drawRightString(w - 18 * mm, 10 * mm, f"Page {d.page}")
 
 
-doc = BaseDocTemplate(OUT, pagesize=A4, title="Ratcomms feature map", author="Ratcomms",
+doc = BaseDocTemplate(OUT, pagesize=A4, title="Ratwire feature map", author="Ratwire",
                       leftMargin=18 * mm, rightMargin=18 * mm, topMargin=20 * mm, bottomMargin=18 * mm)
 fr1 = Frame(18 * mm, 18 * mm, W, A4[1] - 76 * mm, id="f")
 fr = Frame(18 * mm, 18 * mm, W, A4[1] - 38 * mm, id="n")
@@ -222,7 +222,7 @@ st += [PageBreak()]
 # ---------------------------------------------------------------- one line per feature
 st += [P("Every feature", "h1"),
        P("One line each: the status in words and colour, what it does, where to find it, who it's for, and the app version it last "
-         "changed in. A ! marks a safety feature. RW = Ratwire, RC = Ratcomms.", "small")]
+         "changed in. A ! marks a safety feature. RW = Ratwire. Features shared with Ratcomms are in the Ratcomms feature map.", "small")]
 for g in GROUPS:
     fs = [f for f in F if f["group"] == g]
     rows = [[P("", "head"), P("Status", "head"), P("Feature", "head"), P("Where", "head"), P("For", "head"), P("Changed", "head")]]

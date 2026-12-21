@@ -1,0 +1,437 @@
+{
+ "about": "Every Ratwire-only feature: Ratwire Ride, the vehicle jobs and the boards. Features shared with Ratcomms are in its own list. status: tested (only the owner marks this), built (not tested), failed (didn't work), planned, idea. changed = the app version it last changed in (up to 3.x: from the Ratcomms repository).",
+ "groups": [
+  "Setup",
+  "Switches and outputs",
+  "Starter and safety",
+  "Ratwire Ride",
+  "Hardware"
+ ],
+ "statuses": {
+  "tested": "Tested",
+  "built": "Built, not tested",
+  "failed": "Didn't work",
+  "planned": "Planned",
+  "idea": "Idea"
+ },
+ "features": [
+  {
+   "id": "setup-vehicle-types",
+   "group": "Setup",
+   "name": "Vehicle types and custom features",
+   "what": "Ratwire jobs for motorcycles, cars and utes, trucks and trailers, with your own custom features.",
+   "where": "Setup › Vehicle",
+   "test": [
+    "Start a vehicle job.",
+    "Pick Truck.",
+    "Add a custom feature and check it saves."
+   ],
+   "product": "ratwire",
+   "side": "both",
+   "safety": false,
+   "changed": "3.22",
+   "status": "built",
+   "page": "board"
+  },
+  {
+   "id": "out-in-step",
+   "group": "Switches and outputs",
+   "name": "Lights flash in step",
+   "what": "Front and rear indicators flash exactly in step, even when one board got the message a moment later.",
+   "where": "Ratwire, two RXs",
+   "test": [
+    "Wire the left indicator to two RXs.",
+    "Turn it on.",
+    "Check both flash together."
+   ],
+   "product": "ratwire",
+   "side": "rx",
+   "safety": false,
+   "changed": "3.91",
+   "status": "built",
+   "page": "testout"
+  },
+  {
+   "id": "out-hazards",
+   "group": "Switches and outputs",
+   "name": "Hazards",
+   "what": "Hazards always switch both sides on and off together. Indicator presses change nothing while hazards are on.",
+   "where": "Ratwire, hazard switch",
+   "test": [
+    "Turn hazards on.",
+    "Press each indicator, then hold it.",
+    "Check both sides keep flashing, then both go off with the hazards."
+   ],
+   "product": "ratwire",
+   "side": "both",
+   "safety": true,
+   "changed": "3.173",
+   "status": "built",
+   "page": "none"
+  },
+  {
+   "id": "out-indicator-cancel",
+   "group": "Switches and outputs",
+   "name": "Indicators cancel each other",
+   "what": "Turning on one indicator turns the other off.",
+   "where": "Ratwire indicators",
+   "test": [
+    "Turn on the left indicator.",
+    "Turn on the right.",
+    "Check the left goes off."
+   ],
+   "product": "ratwire",
+   "side": "both",
+   "safety": false,
+   "changed": "3.167",
+   "status": "built",
+   "page": "none"
+  },
+  {
+   "id": "out-trailer-feed",
+   "group": "Switches and outputs",
+   "name": "Trailer follows the tow vehicle",
+   "what": "Trailer indicators follow the tow vehicle's feed instead of flashing on top of it.",
+   "where": "Ratwire, trailer job",
+   "test": [
+    "Feed a flashing signal into the trailer TX.",
+    "Check the trailer lights follow it.",
+    "Check they don't double-flash."
+   ],
+   "product": "ratwire",
+   "side": "both",
+   "safety": false,
+   "changed": "3.167",
+   "status": "built",
+   "page": "none"
+  },
+  {
+   "id": "st-lost-link",
+   "group": "Starter and safety",
+   "name": "Starter stops on a lost link",
+   "what": "A starter stops within a second of losing the TX, within a fifth of a second on a cable, and needs a fresh press.",
+   "where": "Vehicle RX with a starter",
+   "test": [
+    "Hold start with a test lamp on the starter output.",
+    "Unplug the TX.",
+    "Check the lamp goes off and stays off until a fresh press."
+   ],
+   "product": "ratwire",
+   "side": "rx",
+   "safety": true,
+   "changed": "3.167",
+   "status": "built",
+   "page": "none"
+  },
+  {
+   "id": "st-crank-limit",
+   "group": "Starter and safety",
+   "name": "10 second crank limit",
+   "what": "Starters stop after 10 seconds of cranking and need a fresh press.",
+   "where": "Vehicle RX with a starter",
+   "test": [
+    "Hold start with a test lamp on the starter output.",
+    "Keep holding past 10 seconds.",
+    "Check the lamp goes off and needs a fresh press."
+   ],
+   "product": "ratwire",
+   "side": "rx",
+   "safety": true,
+   "changed": "3.167",
+   "status": "built",
+   "page": "none"
+  },
+  {
+   "id": "st-running-block",
+   "group": "Starter and safety",
+   "name": "Block start while running",
+   "what": "Optional: the starter won't run while an oil pressure switch or running signal says the engine is running. Hold start 5 seconds if the signal is missing.",
+   "where": "TX setup › starter",
+   "test": [
+    "Wire a switch as the running signal and turn the block on.",
+    "Close the switch and press start.",
+    "Check nothing cranks."
+   ],
+   "product": "ratwire",
+   "side": "tx",
+   "safety": true,
+   "changed": "3.167",
+   "status": "built",
+   "page": "board"
+  },
+  {
+   "id": "st-hold-to-test",
+   "group": "Starter and safety",
+   "name": "Hold to test a starter",
+   "what": "Starters are tested by holding the button, so a mis-tap can't crank the engine.",
+   "where": "Setup and Test outputs",
+   "test": [
+    "Open Test outputs on a board with a starter.",
+    "Tap the starter.",
+    "Check it only runs while held."
+   ],
+   "product": "ratwire",
+   "side": "rx",
+   "safety": true,
+   "changed": "3.167",
+   "status": "built",
+   "page": "testout"
+  },
+  {
+   "id": "st-brake",
+   "group": "Starter and safety",
+   "name": "Brake priority",
+   "what": "Brake presses go before everything else and repeat while held. If the link drops while braking, the brake light stays on.",
+   "where": "Vehicle TX brake input",
+   "test": [
+    "Hold the brake switch.",
+    "Unplug the TX.",
+    "Check the brake light stays on."
+   ],
+   "product": "ratwire",
+   "side": "both",
+   "safety": true,
+   "changed": "3.167",
+   "status": "built",
+   "page": "none"
+  },
+  {
+   "id": "st-interlocks",
+   "group": "Starter and safety",
+   "name": "Start interlocks",
+   "what": "Push-button start can need the clutch, neutral, kill switch or side stand in the right place first.",
+   "where": "Detailed setup › Vehicle",
+   "test": [
+    "Set up start with a neutral interlock.",
+    "Press start in gear.",
+    "Check nothing cranks."
+   ],
+   "product": "ratwire",
+   "side": "both",
+   "safety": true,
+   "changed": "2.408",
+   "status": "built",
+   "page": "tools"
+  },
+  {
+   "id": "st-rpm-block",
+   "group": "Starter and safety",
+   "name": "Starter block from engine signals",
+   "what": "Block the starter from RPM, the alternator's charge signal or battery voltage, read by the TX board itself.",
+   "where": "Waiting for the TX board",
+   "test": [
+    "Needs the new TX board's gauge and pulse inputs."
+   ],
+   "product": "ratwire",
+   "side": "tx",
+   "safety": true,
+   "changed": "",
+   "status": "planned",
+   "page": "none"
+  },
+  {
+   "id": "ride-pair",
+   "group": "Ratwire Ride",
+   "name": "Pair a rider's phone",
+   "what": "The rider pairs their phone after the vehicle's pairing sequence opens pairing. Up to 5 phones.",
+   "where": "Ratwire Ride app",
+   "test": [
+    "Do the pairing sequence on the vehicle.",
+    "Pair in Ratwire Ride.",
+    "Check the phone shows the vehicle."
+   ],
+   "product": "ratwire",
+   "side": "both",
+   "safety": false,
+   "changed": "Ride 3.25",
+   "status": "built",
+   "page": "none"
+  },
+  {
+   "id": "ride-status",
+   "group": "Ratwire Ride",
+   "name": "See lights and switches",
+   "what": "The rider's phone shows the vehicle's lights and switches.",
+   "where": "Ratwire Ride app",
+   "test": [
+    "Open the vehicle in Ratwire Ride.",
+    "Turn on an indicator.",
+    "Check the app shows it."
+   ],
+   "product": "ratwire",
+   "side": "both",
+   "safety": false,
+   "changed": "Ride 3.25",
+   "status": "built",
+   "page": "none"
+  },
+  {
+   "id": "ride-handover",
+   "group": "Ratwire Ride",
+   "name": "Hand over to a new owner",
+   "what": "Pass the vehicle to a new owner's phone.",
+   "where": "Ratwire Ride app",
+   "test": [
+    "Start a hand-over on the old phone.",
+    "Finish it on the new phone.",
+    "Check only the new phone connects."
+   ],
+   "product": "ratwire",
+   "side": "both",
+   "safety": false,
+   "changed": "Ride 3.25",
+   "status": "built",
+   "page": "none"
+  },
+  {
+   "id": "ride-clear",
+   "group": "Ratwire Ride",
+   "name": "Clear phones sequence",
+   "what": "A switch sequence on the vehicle clears every paired phone.",
+   "where": "Security › Pairing lock and sequences",
+   "test": [
+    "Record a clear phones sequence.",
+    "Do it on the vehicle.",
+    "Check the paired phones count is 0."
+   ],
+   "product": "ratwire",
+   "side": "both",
+   "safety": false,
+   "changed": "Ride 3.25",
+   "status": "built",
+   "page": "security"
+  },
+  {
+   "id": "ride-timings",
+   "group": "Ratwire Ride",
+   "name": "Timings",
+   "what": "Change flash speed, self-cancel, brake flashes, heater levels and other timings from the phone.",
+   "where": "Ratwire Ride › Timings",
+   "test": [
+    "Change the flash speed.",
+    "Turn on an indicator.",
+    "Check it flashes at the new speed."
+   ],
+   "product": "ratwire",
+   "side": "both",
+   "safety": false,
+   "changed": "Ride 3.30",
+   "status": "built",
+   "page": "none"
+  },
+  {
+   "id": "ride-lights",
+   "group": "Ratwire Ride",
+   "name": "What the light means in Ride",
+   "what": "The rider's app shows what the vehicle module's light is saying.",
+   "where": "Ratwire Ride › Troubleshooting",
+   "test": [
+    "Open Troubleshooting in Ratwire Ride.",
+    "Check the patterns animate.",
+    "Check they match the board."
+   ],
+   "product": "ratwire",
+   "side": "both",
+   "safety": false,
+   "changed": "Ride 3.179",
+   "status": "built",
+   "page": "none"
+  },
+  {
+   "id": "ride-fw-update",
+   "group": "Ratwire Ride",
+   "name": "Firmware updates from Ride",
+   "what": "Update the vehicle's firmware from the rider's phone, once firmware is signed.",
+   "where": "Not built",
+   "test": [
+    "Not built yet."
+   ],
+   "product": "ratwire",
+   "side": "both",
+   "safety": false,
+   "changed": "",
+   "status": "planned",
+   "page": "none"
+  },
+  {
+   "id": "ride-unlock-start",
+   "group": "Ratwire Ride",
+   "name": "Unlock to start",
+   "what": "Unlock the starter with a Ratlock NFC card, with a longer secret sequence as backup.",
+   "where": "Idea",
+   "test": [
+    "Not designed yet."
+   ],
+   "product": "ratwire",
+   "side": "both",
+   "safety": true,
+   "changed": "",
+   "status": "idea",
+   "page": "none"
+  },
+  {
+   "id": "ride-display",
+   "group": "Ratwire Ride",
+   "name": "Handlebar display",
+   "what": "A small display on the handlebars.",
+   "where": "Idea",
+   "test": [
+    "Not designed yet."
+   ],
+   "product": "ratwire",
+   "side": "both",
+   "safety": false,
+   "changed": "",
+   "status": "idea",
+   "page": "none"
+  },
+  {
+   "id": "hw-output-protection",
+   "group": "Hardware",
+   "name": "Output protection",
+   "what": "Per-output current limits, fault lockout and heat protection on the Ratwire RX boards.",
+   "where": "Spec only",
+   "test": [
+    "Needs the Ratwire RX boards."
+   ],
+   "product": "ratwire",
+   "side": "rx",
+   "safety": true,
+   "changed": "",
+   "status": "planned",
+   "page": "none"
+  },
+  {
+   "id": "hw-can",
+   "group": "Hardware",
+   "name": "Vehicle CAN",
+   "what": "CAN as the main vehicle link, replacing LIN, and as a running signal.",
+   "where": "Spec only",
+   "test": [
+    "Needs the Ratwire boards."
+   ],
+   "product": "ratwire",
+   "side": "both",
+   "safety": false,
+   "changed": "",
+   "status": "planned",
+   "page": "none"
+  },
+  {
+   "id": "hw-ratlock",
+   "group": "Hardware",
+   "name": "Ratlock reader",
+   "what": "Ratwire's own NFC reader module.",
+   "where": "Idea",
+   "test": [
+    "Not designed yet."
+   ],
+   "product": "ratwire",
+   "side": "both",
+   "safety": false,
+   "changed": "",
+   "status": "idea",
+   "page": "none"
+  }
+ ]
+}
