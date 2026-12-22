@@ -131,7 +131,7 @@ def first(c, d):
     c.drawString(18 * mm, h - 28 * mm, "Feature map")
     c.setFont("Helvetica", 10)
     c.setFillColor(colors.HexColor("#c9cfdb"))
-    c.drawString(18 * mm, h - 44 * mm, f"Ratwire   ·   vehicles, Ratwire Ride and boards   ·   {DATE}")
+    c.drawString(18 * mm, h - 44 * mm, f"Ratwire   ·   vehicles, app and boards   ·   {DATE}")
     foot(c, d)
     c.restoreState()
 

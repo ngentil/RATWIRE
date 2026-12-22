@@ -7,9 +7,9 @@ builds it; the **Ministore** app on Nathan's phone shows the release (tick this 
 
 ## The split (in rounds, the plan is `docs/RATWIRE-SPLIT.md` in RATCOMMS)
 
-- Round 1 (done): Ride, hardware, docs and spec are here. **This repo is now the one to edit for all of them.** RATCOMMS still holds old copies of these
+- Round 1 (done): hardware, docs and spec are here. **This repo is now the one to edit for all of them.** RATCOMMS still holds old copies of these
   folders until round 3: don't edit those.
-- Round 2 (built 22 Dec 2026, waiting on bench checks): the Ratwire app (`app.ratwire`), for setting up and for riders. Ratwire Ride is retired (Nathan: one app is enough).
+- Round 2 (built 22 Dec 2026, waiting on bench checks): the Ratwire app (`app.ratwire`), for setting up and for riders. One app is enough (Nathan): the old separate rider app is retired and removed.
 - Round 3: vehicles come out of the Ratcomms app, only after Nathan has checked round 2 on real boards.
 - **The firmware stays in RATCOMMS, one copy.** Vehicle firmware changes go there.
 
@@ -26,7 +26,7 @@ builds it; the **Ministore** app on Nathan's phone shows the release (tick this 
 - `ratwire/src/main/AndroidManifest.xml` is its own copy: a permission or component added to the shared one is needed here too. Icon `ic_ratwire`.
 - `Front`: the first screen is the vehicle type (Nathan, 22 Dec 2026: "open it and there's your vehicle", not "your bike"). Each type: phones paired with it, Pair this phone, Set up the
   boards. The setup screens need the **Setup tools** switch (`setup_tools`), off to start with. It stops accidents, it isn't a lock.
-- `Rider` (was Ratwire Ride), `RideSession`, `Vehicles` (secrets sealed with an Android Keystore key): firmware `rideHandle` in RATCOMMS. `ride_hello` = fresh ECDH session, then sealed
+- `Rider` (the rider's side), `RideSession`, `Vehicles` (secrets sealed with an Android Keystore key): firmware `rideHandle` in RATCOMMS. `ride_hello` = fresh ECDH session, then sealed
   `ride_pair` / `ride_login` (proof = HMAC(secret, "ratwire-ride-1" || session key)) / `ride_rules` / `ride_tune` / `ride_transfer` / `ride_phones` / `status` / `info`. Never rename those strings. Each board is
   paired separately: RX has lights and timings, TX has switches. Needs firmware 0.38.1, or a paired TX or RX closes Bluetooth 10 minutes after power-up.
 - The build adds the newest `ratcomms-fw-b*` firmware from RATCOMMS and the feature list (`docs/spec/app_features.py`: shared features plus this repo's own).
