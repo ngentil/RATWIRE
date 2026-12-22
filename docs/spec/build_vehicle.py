@@ -519,6 +519,24 @@ st += bullets([
     "Whether the {TX} has room on its LIN port for the output boards, Ratlock and a display together.",
 ])
 
+# ---------------------------------------------------------------- 12 smart watchdog
+st += [h1("12. Smart watchdog", "FUTURE")]
+st += [P("A future upgrade for both the {TX} and the {RX}. The basic watchdog chip in sections 6 and 7 can only restart the board. A tiny programmable "
+         "chip (CH32V003 or similar) could do more. The first boards don't change.")]
+st += bullets([
+    "<b>What it could do:</b> count failed starts, hold the outputs in a set state while the board restarts, and remember why it restarted so the app can say.",
+    "<b>One install does both chips.</b> The main chip carries the watchdog's firmware, sees when it's out of date and updates it over one wire.",
+])
+st += [h2("To work out", "FUTURE")]
+st += bullets([
+    "<b>Replace the basic watchdog, or work beside it.</b> Suggested: keep both on the first boards, with the basic chip watching the small one, "
+    "so a fault in the new firmware can't leave a board stuck. Drop the basic one once the small one is proven.",
+    "<b>Heat.</b> The CH32V003 is rated to 85 C and isn't an automotive part. The basic chip is, to 125 C. Heat-test it potted, or choose a higher-rated chip.",
+    "<b>Outputs during a restart.</b> Headlight, ignition and brake lights must not simply switch off. Each output needs its own safe state.",
+    "<b>A pin on the {TX}.</b> Its 20 inputs use every spare pin, so the update wire has to share one or cost an input.",
+    "<b>Bench trial first:</b> updating over that wire, and recovering from an update cut off halfway.",
+])
+
 merged = []
 for f in st:
     if isinstance(f, Paragraph) and f.style.name in ("h1", "h2"):

@@ -229,6 +229,8 @@ For every board of ours: Ratwire RatTX and RatRX, and the Ratcomms boards.
   - **470 ohm to the reset pin** keeps the current from C22 to about 7 mA. The chip's limit is 10 mA.
   - **On both ends, always:** the same part and pins go on RatTX (pin plan in its notes above) and on the Ratcomms TX and RX boards.
   - To check: cranking dips. The chip runs down to 1.8 V, but the 5 V and 3.3 V supplies decide whether the ESP32 rides through.
+- **Future idea (22 Dec 2026), not on any drawing:** a small programmable chip (CH32V003 or similar) as a smart watchdog on RatTX and RatRX, its firmware
+  installed by the ESP32 over one wire. Details and open questions: Ratwire spec section 12. RatTX has no spare pin for it.
 - **Test on the first boards:** 100 power cuts, then freeze the firmware on purpose, then a USB install with the watchdog on.
 
 ## Changes
@@ -251,3 +253,4 @@ For every board of ours: Ratwire RatTX and RatRX, and the Ratcomms boards.
 - 18 Dec 2026: dropping LIN was considered and decided against. Both LIN and CAN stay, so draft 4 is unchanged. RatTX and Ratlock notes added.
 - 19 Dec 2026: draft 5. BOOT pull-up and reset delay added to both boards, so they start after every power cut. Watchdog chip agreed, not drawn yet.
 - 19 Dec 2026: draft 6. Watchdog chip (TPS3431-Q1) drawn on both boards.
+- 22 Dec 2026: smart watchdog noted as a future upgrade. Drawings unchanged.

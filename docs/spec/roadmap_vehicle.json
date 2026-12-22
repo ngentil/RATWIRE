@@ -156,6 +156,12 @@
    "needs": "Motorcycle kit proven; compliance"
   },
   {
+   "name": "Smart watchdog",
+   "status": "FUTURE",
+   "what": "A small programmable chip on every input and output board that restarts a stuck board, remembers why, and tells the app.",
+   "needs": "Boards proven with the basic watchdog; bench trial; heat test"
+  },
+  {
    "name": "Truck input board",
    "status": "PLANNED",
    "what": "More inputs, proper terminals and the truck's own data link, on the same 24 V rated circuit.",
