@@ -61,7 +61,13 @@ The 8-output draft is kept in [`hardware/rx8`](../../rx8) for later.
 
 ## Later: the finished, potted version
 
-- Solder an ESP32-S3-WROOM-1U N16R8 module straight onto the board instead of socketing a dev board. The 1U has an antenna
+- **Production module (22 Dec 2026): ESP32-S3-WROOM-1U-H4**, on RatTX and RatRX (was N16R8). 105 C surroundings, 4 MB flash, no PSRAM, GPIO 35-37 free.
+  - Firmware: nothing uses PSRAM, and it already ships for S3 boards without it. Today's 4 MB layout (`huge_app`) has one app slot, so no wireless updates: the H4 needs
+    its own table, 2 x 0x1C0000 app slots from 0x10000 and 0x70000 for LittleFS. App 1,283,232 bytes = 70% of a slot. A 24 h log with 8 RXs is about 390 KB at most.
+  - App: `Radios.rxUpdateWhy` treats 4 MB as one slot. Change it when the H4 board type is added.
+  - Unproven: nothing has run on an H4 yet. Test updates, 24 h test, free memory and heat in potting. Not AEC-Q100 as far as known. Price and stock not checked.
+  - Reticulum and voice calls were planned around PSRAM. Neither is in Ratwire.
+- Solder the module straight onto the board instead of socketing a dev board. The 1U has an antenna
   connector, so the antenna can sit outside the epoxy.
 - The board then needs its own USB port, 3.3 V supply, and a boot button or test pads.
 - Epoxy traps heat: use a heat-conducting compound, with the output switches on a metal base or heatsink.
@@ -122,8 +128,8 @@ app page) is in the Ratwire spec, section 6: `docs/Ratwire-Spec.pdf`.
 - Warn first, then switch off auxiliary functions one at a time to reduce power draw and heat soak, and show it in the app. Essential outputs (headlight, ignition, brake lights, indicators, engine
   needs) are never switched off for heat by the firmware; only the chip's own cut-out can do that.
 - Learning can only make it act earlier, never later.
-- The ESP32-S3 N16R8 is rated to 65 C surroundings (85 C with PSRAM ECC on), less than the output switches. It matters most for the
-  potted version. The WS2812B lights need checking too.
+- The ESP32-S3 N16R8 is rated to 65 C surroundings (85 C with PSRAM ECC on), less than the output switches. That's why the
+  potted version uses the H4 (105 C). The WS2812B lights need checking too.
 
 ## Worth reusing
 
@@ -230,7 +236,7 @@ For every board of ours: Ratwire RatTX and RatRX, and the Ratcomms boards.
   - **On both ends, always:** the same part and pins go on RatTX (pin plan in its notes above) and on the Ratcomms TX and RX boards.
   - To check: cranking dips. The chip runs down to 1.8 V, but the 5 V and 3.3 V supplies decide whether the ESP32 rides through.
 - **Future idea (22 Dec 2026), not on any drawing:** a small programmable chip (CH32V003 or similar) as a smart watchdog on RatTX and RatRX, its firmware
-  installed by the ESP32 over one wire. Details and open questions: Ratwire spec section 12. RatTX has no spare pin for it.
+  installed by the ESP32 over one wire. Details and open questions: Ratwire spec section 12. RatTX has no spare pin for it on the N16R8; the H4 frees GPIO 35-37.
 - **Test on the first boards:** 100 power cuts, then freeze the firmware on purpose, then a USB install with the watchdog on.
 
 ## Changes
@@ -254,3 +260,4 @@ For every board of ours: Ratwire RatTX and RatRX, and the Ratcomms boards.
 - 19 Dec 2026: draft 5. BOOT pull-up and reset delay added to both boards, so they start after every power cut. Watchdog chip agreed, not drawn yet.
 - 19 Dec 2026: draft 6. Watchdog chip (TPS3431-Q1) drawn on both boards.
 - 22 Dec 2026: smart watchdog noted as a future upgrade. Drawings unchanged.
+- 22 Dec 2026: production module changed from N16R8 to ESP32-S3-WROOM-1U-H4. Prototype and drawings unchanged.

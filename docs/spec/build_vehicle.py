@@ -322,8 +322,12 @@ st += table(["Item", "Decision"], [
     ["Status lights", "One RGB light per output: off, green = on, amber = warning, flashing red = retrying, red = locked off."],
     ["Temperature", "One sensor between the output switches, on every {RX} board. Always on GPIO 3."],
     ["Links", "CAN and LIN on the board, plus the ESP32's radio and Bluetooth."],
-    ["ESP32", "Prototype: sockets for the ESP32-S3 DevKitC N16R8. Production: an ESP32-S3-WROOM-1U module soldered on, with an outside "
-              "antenna, potted in heat-conducting compound with the switches on metal."],
+    ["ESP32", "Prototype: sockets for the ESP32-S3 DevKitC N16R8. Production: an ESP32-S3-WROOM-1U-H4 module soldered on, with an outside "
+              "antenna, potted in heat-conducting compound with the switches on metal. The same on the {TX}."],
+    ["Why the H4", "Rated for 105 C surroundings, against 65 C for the N16R8 (85 C with memory error correction on). It has no extra memory (PSRAM), which the firmware "
+                   "doesn't use, and frees pins 35 to 37. It has 4 MB of storage instead of 16, so it needs its own storage layout: two firmware slots of 1.75 MB, so "
+                   "wireless updates and undo still work, and about 448 KB for logs. Firmware today is about 1.28 MB. Not an automotive-qualified part."],
+    ["Before ordering the H4", "Run the full firmware on one: wireless updates, a 24 hour test and free memory. Heat-test it potted. Check price and stock."],
     ["Starting up", "Every board must start by itself after a power cut. A resistor holds the BOOT pin high and a capacitor holds the chip in reset until the supply "
                     "is steady (on the draft drawings). A watchdog chip then restarts the board after about 12 seconds if the firmware ever stops or fails to start (drawn, not built). "
                     "The same goes on the {TX} board."],
@@ -533,7 +537,7 @@ st += bullets([
     "so a fault in the new firmware can't leave a board stuck. Drop the basic one once the small one is proven.",
     "<b>Heat.</b> The CH32V003 is rated to 85 C and isn't an automotive part. The basic chip is, to 125 C. Heat-test it potted, or choose a higher-rated chip.",
     "<b>Outputs during a restart.</b> Headlight, ignition and brake lights must not simply switch off. Each output needs its own safe state.",
-    "<b>A pin on the {TX}.</b> Its 20 inputs use every spare pin, so the update wire has to share one or cost an input.",
+    "<b>A pin on the {TX}.</b> On the N16R8 its 20 inputs use every spare pin. The planned H4 module frees pins 35 to 37, so one of those can carry the update wire.",
     "<b>Bench trial first:</b> updating over that wire, and recovering from an update cut off halfway.",
 ])
 

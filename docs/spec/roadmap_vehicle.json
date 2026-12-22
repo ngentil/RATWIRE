@@ -152,8 +152,8 @@
   {
    "name": "Sealed production boards",
    "status": "PLANNED",
-   "what": "Potted units with a soldered-in module, built complete by the manufacturer.",
-   "needs": "Motorcycle kit proven; compliance"
+   "what": "Potted units with a soldered-in high-temperature module (ESP32-S3-WROOM-1U-H4), built complete by the manufacturer.",
+   "needs": "Motorcycle kit proven; firmware and heat test on the module; compliance"
   },
   {
    "name": "Smart watchdog",
@@ -253,7 +253,7 @@
   ],
   [
    "Heat in a sealed board",
-   "A sensor beside the output switches, planned load shedding that never turns off essential outputs, and the chip's own cut-out. The processor module is only rated to 65 C surroundings, or 85 C with memory error correction on, so this needs checking."
+   "A sensor beside the output switches, planned load shedding that never turns off essential outputs, and the chip's own cut-out. The prototype processor module is only rated to 65 C surroundings. The planned production module (ESP32-S3-WROOM-1U-H4) is rated to 105 C, and still needs a heat test inside the potting."
   ],
   [
    "Losing radio while riding",
