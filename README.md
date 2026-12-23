@@ -82,8 +82,18 @@ You need an Android phone (8 or later), two [supported boards](https://github.co
 The output boards are designed for 9-36 V and 15-20 A per output. **Drafts only: don't order or build from them.** They started from the
 open source [moto32](hardware/reference/moto32) design (MIT licence).
 
+## Licence
+
+Copyright (C) 2025-2026 ngentil. [GNU AGPL, version 3](LICENSE) or later (`AGPL-3.0-or-later`).
+
+You can use, change and sell it. If you pass it on, or run a changed version as a service, you have to share your source under the same licence.
+It comes with no warranty.
+
+The app and firmware code in `shared` comes from [Ratcomms](https://github.com/ngentil/RATCOMMS), under the same licence. Other people's work keeps its own: the
+[moto32](hardware/reference/moto32) design (MIT), the Gradle wrapper (Apache 2.0), and the libraries the builds download.
+
 ## More
 
 [Product spec](docs/Ratwire-Spec.pdf) · [Feature map](docs/Feature-Map.pdf) · [Developing](docs/DEVELOPING.md) · Part of the [Ratcomms](https://github.com/ngentil/RATCOMMS) family
 
-<div align="center"><sub>© Ratwire. All rights reserved, except where a folder has its own licence.</sub></div>
+<div align="center"><sub>© Ratwire. Licensed under the <a href="LICENSE">GNU AGPL 3.0 or later</a>, except where a folder has its own licence.</sub></div>

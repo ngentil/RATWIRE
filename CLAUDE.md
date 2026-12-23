@@ -64,3 +64,7 @@ these rows, so copy a status change to `docs/spec/features.json` in RATCOMMS too
 ## Talking to Nathan
 
 He's usually on his phone. Keep replies short, one step at a time, and do the git work yourself. Confirm with him before building new features.
+
+## Licence
+
+AGPL-3.0-or-later (Nathan's choice, 23 Dec 2026). Check the licence of any code or library before adding it: it has to fit with that. `hardware/reference/moto32` stays MIT.
