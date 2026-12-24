@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="docs/img/rat.svg" alt="A gnarly rat" height="96"><br>
 <img src="docs/img/banner.png" alt="Ratwire: rewire your ride from your phone" width="100%">
 
 **Lights, indicators, horn, start button and accessories, run by two small boards and set up from your phone.**<br>
